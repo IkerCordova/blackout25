@@ -105,14 +105,14 @@ html:has(#intro) #brand{opacity:0}
 #nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:11px 13px;border-radius:10px}
 #nav a:hover{background:var(--s1)}
 </style>
-<a href="#hoy">Paso a paso</a><a href="#registro">Registro</a><a href="#checkpoints">Checkpoints</a><a href="#emergencia">Emergencia</a><a href="#prospectos">Prospectos</a><a href="#ajustes">Ajustes</a>
+<a href="#hoy">Paso a paso</a><a href="#metas">Metas</a><a href="#registro">Registro</a><a href="#checkpoints">Checkpoints</a><a href="#emergencia">Emergencia</a><a href="#prospectos">Prospectos</a><a href="#ajustes">Ajustes</a>
 </nav>
 
 <section class="band rise" id="hoy" style="animation-delay:.5s;border-top:0">
 <style>
 .dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
 .nav2{display:flex;gap:8px;flex:none}
-.ib{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--s1);font-size:22px;line-height:1}
+.ib{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--s1);font-size:22px;line-height:1}.ib:disabled{opacity:.3}
 .modos{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 14px}
 .modos button{border:1px solid var(--line);background:none;border-radius:999px;padding:9px 12px;min-height:44px;font-weight:600;font-size:14px}
 .modos button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -146,8 +146,17 @@ html:has(#intro) #brand{opacity:0}
 #tm.fin{color:var(--red);font-size:26px}
 #tgo{flex:none;background:none;border:1px solid var(--ink);border-radius:10px;min-height:46px;padding:8px 18px;font-weight:700;font-size:16px}
 #tgo.on{border-color:var(--red);color:var(--red)}
+.wake{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.wake label{flex-basis:100%;font-size:15px;color:var(--ink);font-weight:600}
+.wake input{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:18px;font-weight:700;min-height:46px;color:var(--ink);font-variant-numeric:tabular-nums}
+.wake button{background:none;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px;font-weight:600}
+.nn{margin:0 0 16px}
+.nn input{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font-size:16px;color:var(--ink)}
+.nn input:focus{outline:none;border-bottom-color:var(--red)}
+#lista li.grp{z-index:2;background:var(--bg);padding:18px 0 4px;font-family:var(--disp);font-size:22px;line-height:1.1;color:var(--mut)}
+#lista li.grp::after{display:none}
 #rules{background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:14px;padding:14px 16px;margin:10px 0 6px}
-#rules .rt{font-family:var(--disp);font-size:24px;line-height:1.1;margin:0 0 8px}
+#rules .rt{font-family:var(--disp);font-size:24px;line-height:1.1}#rules summary{min-height:40px}#rules ul{margin-top:8px!important}
 #rules ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
 #rules li{margin-bottom:5px}#rules b{color:var(--ink);font-weight:600}
 </style>
@@ -155,22 +164,51 @@ html:has(#intro) #brand{opacity:0}
 <div class="dayhead"><div><h2 id="dsel">Paso a paso</h2><p class="mut" id="dfecha" style="margin:0"></p></div>
 <div class="nav2"><button class="ib" id="prev" aria-label="Día anterior">‹</button><button class="ib" id="next" aria-label="Día siguiente">›</button></div></div>
 <div class="modos" id="modos" role="group" aria-label="Modo del día"><button data-m="n">Normal</button><button data-m="b">Bestia</button><button data-m="e">Emergencia</button><button data-m="f">Fiesta</button></div>
+<div class="wake" id="wakeb"><label for="wk">Me levanté a las</label><input id="wk" type="time" step="60"><button type="button" id="wknow">Ahora</button></div>
+<p class="small" id="wkh" style="margin:-6px 0 14px"></p>
+<div class="nn" id="nnb"><p class="lbl" style="margin:0 0 6px">Tus 3 no negociables de hoy</p><input id="nn1" maxlength="80" placeholder="1." aria-label="No negociable 1"><input id="nn2" maxlength="80" placeholder="2." aria-label="No negociable 2"><input id="nn3" maxlength="80" placeholder="3." aria-label="No negociable 3"></div>
 <div id="card"><div class="cin" id="cin"></div><button id="hecho" type="button">Hecho</button></div>
 <div class="prog"><span id="pnum">0 de 0</span><div class="bar"><i id="pbar" style="width:0"></i></div></div>
 <p id="mnote"></p>
-<div id="rules" hidden>
-<p class="rt">Reglas Bestia</p>
+<details id="rules" hidden>
+<summary><span class="rt">Reglas Bestia</span></summary>
 <ul>
 <li><b>Solo agua.</b> Tu meta del día está en Registro.</li>
 <li><b>Todo pesado y anotado.</b> Cero azúcar, cero refresco, cero postres.</li>
 <li><b>Agua helada después del cardio, no de las pesas.</b> El frío justo después de pesas frena el músculo que quieres ganar.</li>
 <li><b>Gym 1 suave, Gym 2 fuerte.</b> Dos sesiones fuertes al día en déficit te comen músculo.</li>
 <li><b>Dormiste menos de 7 h:</b> Gym 1 se vuelve caminata.</li>
-<li><b>Domingo:</b> una sola sesión de gym.</li>
-<li><b>Deep Work:</b> celular en otro cuarto y una sola tarea.</li>
+<li><b>Domingo:</b> Gym 1 es caminata o movilidad (sí cuenta como sesión).</li>
+<li><b>Deep Work:</b> solo cuenta con el temporizador. Celular en otro cuarto y una sola tarea.</li>
 </ul>
-</div>
+</details>
 <ul id="lista"></ul>
+</div>
+</section>
+
+<section class="band" id="metas">
+<style>
+.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:6px}
+#wsum{font-size:14px;color:var(--mut);margin:0 0 16px}
+#wsum b{color:var(--ink)}
+#goals{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#goals li{background:var(--s1);border-radius:16px;padding:14px 16px}
+.gt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.gt b{font-weight:600}
+.gt span{font-family:var(--disp);font-size:24px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gt span small{font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--mut);font-weight:500}
+.gs{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);margin-top:8px}
+.gs em{font-style:normal;font-weight:600}
+.gs em.ok{color:var(--red)}.gs em.ok::before{content:'✓ '}
+.gs em.al{color:var(--ink)}
+#goals li.met{box-shadow:inset 0 0 0 1px var(--red)}
+</style>
+<div class="wrap">
+<div class="whead"><div><h2>Metas de la semana</h2><p class="mut" id="wrng" style="margin:0"></p></div>
+<div class="nav2"><button class="ib" id="wprev" aria-label="Semana anterior">‹</button><button class="ib" id="wnext" aria-label="Semana siguiente">›</button></div></div>
+<p id="wsum"></p>
+<ul id="goals"></ul>
+<p class="small" style="margin-top:12px">Gym, agua fría y Deep Work se cuentan solos con tus pasos y el temporizador. Páginas, sueño y contactos los anotas en Registro.</p>
 </div>
 </section>
 
@@ -193,6 +231,10 @@ label select{display:block;width:100%;margin-top:6px;background:var(--s1);border
 <p class="small" id="lday" style="margin-bottom:18px"></p>
 <div class="form">
 <label>Peso en ayunas (kg)<input id="f-peso" type="number" inputmode="decimal" step="0.1" min="40" max="200"></label>
+<label>Horas dormidas<input id="f-sueno" type="number" inputmode="decimal" step="0.25" min="0" max="16"></label>
+<label>Páginas leídas<input id="f-pag" type="number" inputmode="numeric" min="0"></label>
+<label>Contactos de prospección<input id="f-cont" type="number" inputmode="numeric" min="0"></label>
+<label class="full">Deep Work hoy (minutos)<input id="f-dw" type="number" inputmode="numeric" min="0"></label>
 <label>Seguidores totales<input id="f-seg" type="number" inputmode="numeric" min="0"></label>
 <label>Cobrado hoy en pesos<input id="f-venta" type="number" inputmode="numeric" min="0"></label>
 <label>Cobrado hoy en dólares<input id="f-usd" type="number" inputmode="decimal" min="0"></label>
@@ -323,6 +365,13 @@ details>summary h2{margin:0}
 <label>Meta carbos (g)<input id="c-metaC" type="number" inputmode="numeric"></label>
 <label>Meta grasa (g)<input id="c-metaG" type="number" inputmode="numeric"></label>
 <label>Meta agua (litros)<input id="c-metaAgua" type="number" step="0.25" inputmode="decimal"></label>
+<p class="full" style="font-family:var(--disp);font-size:24px;line-height:1.1;margin:14px 0 0">Metas de la semana</p>
+<label>Páginas por semana<input id="c-metaPag" type="number" inputmode="numeric"></label>
+<label>Sesiones de gym<input id="c-metaGymSem" type="number" inputmode="numeric"></label>
+<label>Horas de Deep Work<input id="c-metaDW" type="number" step="0.5" inputmode="decimal"></label>
+<label>Horas de sueño por noche<input id="c-metaSueno" type="number" step="0.25" inputmode="decimal"></label>
+<label>Contactos de prospección<input id="c-metaCont" type="number" inputmode="numeric"></label>
+<label>Kilos a bajar<input id="c-metaKgSem" type="number" step="0.1" inputmode="decimal"></label>
 <div class="full"><button class="btn" type="submit">Guardar</button> <span id="cmsg" class="mut" style="margin-left:10px"></span></div>
 </form>
 <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--line)">
@@ -336,7 +385,7 @@ details>summary h2{margin:0}
 </div>
 </section>
 
-<footer class="band" style="padding-bottom:max(28px,calc(var(--sab) + 18px))"><div class="wrap small">BLACKOUT 25 · v2 · Iker Córdova</div></footer>
+<footer class="band" style="padding-bottom:max(28px,calc(var(--sab) + 18px))"><div class="wrap small">BLACKOUT 25 · v3 · Iker Córdova</div></footer>
 
 <button id="upd" type="button" hidden style="position:fixed;left:12px;right:12px;top:calc(var(--sat) + 10px);z-index:30;background:var(--red);color:#fff;border:0;border-radius:14px;min-height:52px;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)">Nueva versión lista · Toca para actualizar</button>
 
@@ -362,7 +411,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const num=(v,d)=>(v===''||v==null||!Number.isFinite(+v))?d:+v;
 const money=n=>'$'+Math.round(n||0).toLocaleString('es-MX');
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DEF={inicio:'2026-12-12',pesoIni:90,metaPeso:85,metaVentas:10000,tc:17.5,metaVideos:25,segIni:0,metaSeg:1000,modoDef:'n',metaP:195,metaC:205,metaG:75,metaAgua:3.5};
+const DEF={inicio:'2026-12-12',pesoIni:90,metaPeso:85,metaVentas:10000,tc:17.5,metaVideos:25,segIni:0,metaSeg:1000,modoDef:'n',metaP:195,metaC:205,metaG:75,metaAgua:3.5,metaPag:250,metaGymSem:14,metaDW:20,metaSueno:8,metaCont:100,metaKgSem:2};
 const fixCfg=o=>{const c={...DEF};for(const k in DEF){if(k==='inicio')c[k]=/^\d{4}-\d{2}-\d{2}$/.test(o&&o[k])?o[k]:DEF[k];else if(k==='modoDef')c[k]=(o&&o[k]==='b')?'b':'n';else{const v=num(o&&o[k],DEF[k]);c[k]=(k==='segIni'?v>=0:v>0)?v:DEF[k]}}return c};
 
 const S={
@@ -376,7 +425,7 @@ z:[['z1','','Pésate y guarda tu peso inicial','En Ajustes, al final.'],
 ['z8','','Dormir a las 22:00','']],
 n:[['n1','05:50','Despierta sin snooze','Báscula en ayunas y foto de progreso.'],
 ['n2','06:00','Caminata 15 min + ½ L de agua',''],
-['n3','06:20','Baño frío, skincare y dientes',''],
+['n3','06:20','Baño frío, skincare y dientes','',0,'cold'],
 ['n4','06:40','Planea el día','Escribe tus 3 no negociables.'],
 ['n5','07:00','Ventas: 15 contactos nuevos','Mensajes o llamadas. Calientes primero.'],
 ['n6','09:00','Demo o propuesta','Para tu prospecto más caliente.'],
@@ -385,33 +434,36 @@ n:[['n1','05:50','Despierta sin snooze','Báscula en ayunas y foto de progreso.'
 ['n9','13:15','Contenido: graba y publica',''],
 ['n10','14:30','Seguimientos y cierres','10 mensajes. Pide la decisión.'],
 ['n11','16:00','Comida 2',''],
-['n12','16:30','Lectura 30 min',''],
-['n13','18:00','Gym','Tu rutina del día.'],
+['n12','16:30','Lectura','30 min de tu libro de la semana.',30,'read'],
+['n13','18:00','Gym','Tu rutina del día.',0,'gym'],
 ['n14','19:45','Cena',''],
 ['n15','20:15','Cierra tus 10,000 pasos',''],
 ['n16','20:45','Registra tus números','Y deja todo listo para mañana.'],
 ['n17','21:15','Pantallas fuera','Lectura en cama.'],
 ['n18','22:00','Dormir','']],
-b:[['b1','05:30','Despierta sin snooze','Báscula en ayunas, foto y ½ L de agua.'],
-['b2','05:45','Gym 1: cardio en ayunas + abs','Intensidad baja-media. Tu rutina.',45],
-['b3','06:40','Baño de agua helada','3 a 5 min. Sal si te mareas. Después: skincare y dientes.',5],
-['b4','07:10','Planea el día','3 no negociables. Celular a otro cuarto.'],
-['b5','07:30','Deep Work 1','Una sola tarea. Cero celular, cero redes.',90],
-['b6','09:00','Ventas: 15 contactos','Calientes primero.',45],
-['b7','10:00','Calle: visita 5 negocios','Lo único fuera del cuarto, además del gym.'],
-['b8','12:00','Comida 1','Pesada en báscula y anotada.'],
-['b9','12:45','Deep Work 2','Lo que más mueve tus ventas hoy.',90],
-['b10','14:15','Contenido: graba y publica','',45],
-['b11','15:00','Seguimientos y cierres','10 mensajes. Pide la decisión.',45],
-['b12','16:00','Comida 2','Pesada y anotada.'],
-['b13','16:30','Deep Work 3','Termina lo que empezaste.',75],
-['b14','17:45','Pre-entreno',''],
-['b15','18:00','Gym 2: pesas','Tu rutina del día. Aquí va toda la intensidad.',75],
-['b16','19:30','Cena post-gym','Pesada y anotada.'],
-['b17','20:00','Lectura: 1 capítulo','En papel, sin celular.'],
-['b18','20:30','Registra números y macros','Cierra tus 10,000 pasos y deja todo listo.'],
-['b19','21:00','Pantallas fuera',''],
-['b20','21:30','Dormir','8 horas. Sin esto, lo demás no funciona.']],
+b:[['b1','05:00','Apaga la alarma y nada más','El celular solo para eso: cero mensajes, cero redes.'],
+['b2','05:02','Báscula en ayunas + foto',''],
+['b3','05:05','Ducha de agua helada','3 a 5 min. Sal si te mareas.',5,'cold'],
+['b4','05:15','Skincare',''],
+['b5','05:20','Lava tus dientes',''],
+['b6','05:23','½ L de agua','O desayuno, si hoy no ayunas.'],
+['b7','05:25','Planea el día','Escribe arriba tus 3 no negociables.'],
+['b8','05:30','Deep Work 1','Una sola tarea. Celular en otro cuarto.',60,'dw'],
+['b9','06:40','Gym 1: cardio + abs','Suave. Domingo: caminata o movilidad.',45,'gym'],
+['b10','07:40','Ventas: 15 contactos','Calientes primero. Anótalos en Registro.',45],
+['b11','08:35','Deep Work 2','Lo que más mueve tus ventas hoy.',60,'dw'],
+['b12','09:45','Calle: visita 5 negocios','Lo único fuera del cuarto, además del gym.'],
+['b13','12:00','Comida 1','Pesada en báscula y anotada.'],
+['b14','12:45','Contenido: graba y publica','',45],
+['b15','13:40','Seguimientos y cierres','10 mensajes. Pide la decisión.',45],
+['b16','14:35','Deep Work 3','Termina lo que empezaste.',60,'dw'],
+['b17','15:45','Comida 2','Pesada y anotada.'],
+['b18','16:45','Pre-entreno',''],
+['b19','17:00','Gym 2: pesas','Tu rutina. Aquí va toda la intensidad.',75,'gym'],
+['b20','18:30','Cena post-gym','Pesada y anotada.'],
+['b21','19:00','Registra tus números','Macros, contactos, páginas y sueño. Cierra tus 10,000 pasos.'],
+['b22','19:30','Pantallas fuera. Lectura','Unas 35 páginas: tu libro de la semana.',60,'read'],
+['b23','21:00','Dormir','8 horas. Sin esto, lo demás no funciona.']],
 e:[['e1','','Báscula + foto','2 minutos.'],
 ['e2','','8,000 pasos o 15 min de caminata',''],
 ['e3','','Come según tu plan','Cero bebidas azucaradas.'],
@@ -426,9 +478,12 @@ f:[['f1','Mañana','Rutina de mañana completa','Báscula, caminata y baño frí
 ['f5','Cena','Cero refresco y cero alcohol',''],
 ['f6','Noche','Publica algo de la fecha',''],
 ['f7','Después','Al día siguiente, Modo Normal','Sin compensar con ayunos extremos.']]};
-const NOTE={z:'Hoy preparas todo. Mañana arranca el Día 1.',n:'Si algo se rompe, cambia a Emergencia: nunca a cero.',b:'Dos gym, tres Deep Work, solo agua y todo pesado. Si un día no da, baja a Normal: nunca a cero.',e:'Solo mínimos. Un día así no rompe el reto; dos seguidos sí.',f:'Fecha especial: la disfrutas sin tirar el trabajo de la semana.'};
+const NOTE={z:'Hoy preparas todo. Mañana arranca el Día 1.',n:'Si algo se rompe, cambia a Emergencia: nunca a cero.',b:'Dos gym, tres Deep Work de 1 hora, solo agua y todo pesado. Si un día no da, baja a Normal: nunca a cero.',e:'Solo mínimos. Un día así no rompe el reto; dos seguidos sí.',f:'Fecha especial: la disfrutas sin tirar el trabajo de la semana.'};
 const EST=['Por contactar','En plática','Propuesta','Cerrado'];
 const FIESTA=['12-24','12-25','12-31','01-01'];
+const BASE={n:'05:50',b:'05:00'};
+const hm=v=>{const m=/^(\d{1,2}):(\d{2})$/.exec(v||'');return m?(+m[1])*60+(+m[2]):null};
+const fhm=t=>{t=((t%1440)+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
 
 let cfg={...DEF},dias={},pros=[],sel=0;
 try{const L=JSON.parse(localStorage.getItem('b25')||'null');if(L){cfg=fixCfg(L.cfg);dias=L.dias&&typeof L.dias==='object'?L.dias:{};pros=Array.isArray(L.pros)?L.pros:[]}}catch(e){}
@@ -447,6 +502,9 @@ const key=n=>'d'+String(n).padStart(2,'0');
 const D=n=>dias[key(n)]||{};
 const get=n=>{const k=key(n);return dias[k]||(dias[k]={k})};
 const modo=n=>{if(n<1)return 'z';const m=D(n).modo;if(S[m]&&m!=='z')return m;const d=fecha(n);const s=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return FIESTA.includes(s)?'f':(cfg.modoDef==='b'?'b':'n')};
+const shift=(n,m)=>{const b=hm(BASE[m]),w=hm(D(n).wake);return (b!=null&&w!=null)?w-b:0};
+const tmin=(x,n,m)=>{const t=hm(x[1]);return t==null?null:t+shift(n,m)};
+const T=(x,n,m)=>{const t=tmin(x,n,m);return t==null?x[1]:fhm(t)};
 const score=i=>{const L=S[modo(i)],c=D(i).checks||{};return L.filter(x=>c[x[0]]).length/L.length};
 
 const saveDay=()=>saveLocal();
@@ -456,6 +514,7 @@ const savePro=()=>saveLocal();
 const fmt=s=>{s=Math.max(0,Math.round(s));const m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r};
 let wl=null;
 async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){}}
+function credit(o,x){if(!o.tmr)return;if(o.tmr.id===x[0]&&x[5]==='dw'){const mm=Math.min(x[4],Math.round((Date.now()-num(o.tmr.start,Date.now()))/60000));if(mm>0)o.dw=num(o.dw,0)+mm}delete o.tmr;wake(false)}
 function cur(){const L=S[modo(sel)],o=D(sel),ck=o.checks||{},i=L.findIndex(x=>!ck[x[0]]);return i<0?null:L[i]}
 function tick(){
   const el=document.getElementById('tm');if(!el)return;
@@ -490,6 +549,7 @@ function renderTop(){
   let h='';
   for(let i=0;i<=25;i++){const d=dias[key(i)],s=score(i),has=d&&(s>0||d.peso||d.venta||d.usd||d.video);const c=i>Math.max(n,0)?'':s>=.7?'ok':has?'mid':(i<n?'miss':'');h+=`<button data-d="${i}" class="${c}${i===sel?' sel':''}" aria-label="Día ${i}">${i}</button>`}
   $('#strip').innerHTML=h;
+  renderWeek();
 }
 
 function renderDay(){
@@ -499,6 +559,10 @@ function renderDay(){
   $('#modos').hidden=n===0;
   $$('#modos button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
   $('#mnote').textContent=NOTE[m];
+  const hasT=!!BASE[m]&&n>0;
+  $('#wakeb').hidden=!hasT;$('#wkh').hidden=!hasT;$('#nnb').hidden=n===0;
+  if(hasT){const wk=$('#wk');if(document.activeElement!==wk)wk.value=D(n).wake||BASE[m];$('#wkh').textContent=D(n).wake?'Tu día se acomoda a partir de esa hora.':'Horario base. Cambia la hora y todo tu día se recorre.'}
+  const nn=D(n).nn||[];[1,2,3].forEach(j=>{const el=$('#nn'+j);if(document.activeElement!==el)el.value=nn[j-1]||''});
   const i=L.findIndex(x=>!ck[x[0]]),dn=L.filter(x=>ck[x[0]]).length;
   if(i<0){
     $('#cin').innerHTML=`<p class="k">${L.length} de ${L.length}</p><p class="ct">Día cumplido</p><p class="cd">${n<25?'Mañana: Día '+(n+1)+'. Descansa.':'Terminaste BLACKOUT 25.'}</p>`;
@@ -506,7 +570,7 @@ function renderDay(){
   }else{
     const x=L[i];
     const t=D(n).tmr,run=!!(t&&t.id===x[0]);
-    $('#cin').innerHTML=`<p class="k">Paso ${i+1} de ${L.length}${x[1]?' · '+x[1]:''}</p><p class="ct">${x[2]}</p>${x[3]?`<p class="cd">${x[3]}</p>`:''}${x[4]?`<div class="tmr"><span id="tm">${fmt(x[4]*60)}</span><button id="tgo" type="button" class="${run?'on':''}">${run?'Parar':'Empezar'}</button></div>`:''}`;
+    $('#cin').innerHTML=`<p class="k">Paso ${i+1} de ${L.length}${x[1]?' · '+T(x,n,m):''}</p><p class="ct">${x[2]}</p>${x[3]?`<p class="cd">${x[3]}</p>`:''}${x[4]?`<div class="tmr"><span id="tm">${fmt(x[4]*60)}</span><button id="tgo" type="button" class="${run?'on':''}">${run?'Parar':'Empezar'}</button></div>`:''}`;
     $('#hecho').hidden=false;
     tick();
   }
@@ -515,10 +579,12 @@ function renderDay(){
   $('#pbar').style.width=(dn/L.length*100)+'%';
   const nh=L.every(x=>!x[1]);
   $('#lista').classList.toggle('nh',nh);
-  $('#lista').innerHTML=L.map((x,j)=>`<li class="${ck[x[0]]?'done':''}${j===i?' cur':''}"><button class="row" data-c="${x[0]}" aria-pressed="${!!ck[x[0]]}"><span class="bx"></span>${nh?'':`<span class="h">${x[1]}</span>`}<span><b>${x[2]}</b>${x[3]||x[4]?`<small>${[x[3],x[4]?x[4]+' min':''].filter(Boolean).join(' · ')}</small>`:''}</span></button></li>`).join('');
+  let g='';
+  $('#lista').innerHTML=L.map((x,j)=>{let hd='';const tm=tmin(x,n,m);if(tm!=null){const gg=tm<720?'Mañana':tm<1140?'Tarde':'Noche';if(gg!==g){g=gg;hd=`<li class="grp" aria-hidden="true">${gg}</li>`}}
+    return hd+`<li class="${ck[x[0]]?'done':''}${j===i?' cur':''}"><button class="row" data-c="${x[0]}" aria-pressed="${!!ck[x[0]]}"><span class="bx"></span>${nh?'':`<span class="h">${T(x,n,m)}</span>`}<span><b>${x[2]}</b>${x[3]||x[4]?`<small>${[x[3],x[4]?x[4]+' min':''].filter(Boolean).join(' · ')}</small>`:''}</span></button></li>`}).join('');
 }
 
-const F=['peso','seg','venta','usd','p','c','g','agua'];
+const F=['peso','seg','venta','usd','p','c','g','agua','sueno','pag','cont','dw'];
 function renderMac(){
   const d=D(sel),p=num(d.p,0),c=num(d.c,0),g=num(d.g,0),a=num(d.agua,0);
   const kc=Math.round(p*4+c*4+g*9),mk=Math.round(cfg.metaP*4+cfg.metaC*4+cfg.metaG*9);
@@ -557,8 +623,57 @@ function renderPipe(){
   $('#pipe').innerHTML=L.map(p=>{const e=Math.max(0,Math.min(3,num(p.e,0)));return `<li><div class="n"><b>${esc(p.n)}</b><span>${num(p.m,0)?esc(money(p.m))+' MXN · ':''}${esc(p.t)}</span></div><button class="est e${e}" data-id="${esc(p.id)}" aria-label="Estado: ${EST[e]}. Toca para avanzar">${EST[e]}</button><button class="del" data-x="${esc(p.id)}" aria-label="Borrar ${esc(p.n)}">×</button></li>`}).join('')||'<li class="mut">Sin prospectos. Agrega el primero abajo, o importa tu respaldo en Ajustes.</li>';
 }
 
-const CK=['inicio','pesoIni','metaPeso','metaVentas','tc','metaVideos','segIni','metaSeg','modoDef','metaP','metaC','metaG','metaAgua'];
+const CK=['inicio','pesoIni','metaPeso','metaVentas','tc','metaVideos','segIni','metaSeg','modoDef','metaP','metaC','metaG','metaAgua','metaPag','metaGymSem','metaDW','metaSueno','metaCont','metaKgSem'];
 function fillCfg(){CK.forEach(k=>{const el=$('#c-'+k);if(document.activeElement!==el)el.value=cfg[k]})}
+
+const WEEKS=[[1,7],[8,14],[15,21],[22,25]];
+let wsel=-1;
+const wOf=n=>n<=7?0:n<=14?1:n<=21?2:3;
+function weekStats(w){
+  const [a,b]=WEEKS[w],days=b-a+1,n=nHoy(),upto=Math.min(b,n);
+  const r={a,b,days,f:days/7,gym:0,cold:0,sleepOk:0,sleepSum:0,sleepN:0,pag:0,cont:0,dw:0,el:Math.max(0,Math.min(days,n-a+1))};
+  for(let i=a;i<=upto;i++){const d=D(i),L=S[modo(i)],c=d.checks||{};
+    L.forEach(x=>{if(c[x[0]]&&x[5]==='gym')r.gym++});
+    if(L.some(x=>x[5]==='cold'&&c[x[0]]))r.cold++;
+    const sl=num(d.sueno,0);if(sl){r.sleepN++;r.sleepSum+=sl;if(sl>=cfg.metaSueno)r.sleepOk++}
+    r.pag+=num(d.pag,0);r.cont+=num(d.cont,0);r.dw+=num(d.dw,0)}
+  let w0=cfg.pesoIni;for(let i=0;i<a;i++){const pw=num(D(i).peso,0);if(pw)w0=pw}
+  let w1=null;for(let i=a;i<=upto;i++){const pw=num(D(i).peso,0);if(pw)w1=pw}
+  r.kg=w1!=null?Math.round((w0-w1)*10)/10:0;r.hasW=w1!=null;
+  return r;
+}
+function renderWeek(){
+  const n=nHoy();if(wsel<0)wsel=wOf(Math.max(1,Math.min(25,n)));
+  const r=weekStats(wsel),f=r.f,live=n>=r.a&&n<=r.b,past=n>r.b;
+  const nf1=v=>(Math.round(v*10)/10).toLocaleString('es-MX'),ni=v=>Math.round(v).toLocaleString('es-MX');
+  const G=[
+    ['Libro de la semana',r.pag,Math.round(cfg.metaPag*f),'páginas',ni],
+    ['Gym',r.gym,Math.round(cfg.metaGymSem*f),'sesiones',ni],
+    ['Deep Work',r.dw/60,Math.round(cfg.metaDW*f*10)/10,'horas',nf1],
+    ['Agua fría',r.cold,r.days,'días',ni],
+    ['Sueño de '+nf1(cfg.metaSueno)+' h',r.sleepOk,r.days,'noches',ni,'sl'],
+    ['Prospección',r.cont,Math.round(cfg.metaCont*f),'contactos',ni],
+    ['Peso',r.kg,Math.round(cfg.metaKgSem*f*10)/10,'kg menos',nf1,'kg']
+  ];
+  let met=0;
+  $('#goals').innerHTML=G.map(([l,v,t,u,fm,k])=>{
+    const ok=t>0&&v>=t-1e-9;if(ok)met++;
+    const pct=t>0?Math.max(0,Math.min(100,v/t*100)):0;
+    let st;
+    if(ok)st='<em class="ok">Cumplida</em>';
+    else if(past)st='<em>No se cumplió</em>';
+    else if(live)st=v>=t*r.el/r.days*0.95?'<em class="al">Vas al día</em>':'<em>Vas atrás</em>';
+    else st='<em>Empieza el '+fstr(fecha(r.a),{day:'numeric',month:'short'})+'</em>';
+    let ex='';
+    if(k==='sl'&&r.sleepN)ex='Promedio '+nf1(r.sleepSum/r.sleepN)+' h';
+    else if(k==='kg'&&!r.hasW&&!past)ex='Anota tu peso en Registro';
+    else if(!ok&&live&&t-v>0)ex='Faltan '+fm(t-v);
+    return `<li class="${ok?'met':''}"><div class="gt"><b>${l}</b><span>${fm(v)} <small>/ ${fm(t)} ${u}</small></span></div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><div class="gs">${st}<span>${ex}</span></div></li>`;
+  }).join('');
+  $('#wrng').textContent='Semana '+(wsel+1)+' · '+fstr(fecha(r.a),{day:'numeric',month:'short'})+' – '+fstr(fecha(r.b),{day:'numeric',month:'short'})+(r.days<7?' · '+r.days+' días':'');
+  $('#wsum').innerHTML='<b>'+met+' de 7</b> metas cumplidas'+(live?' · día '+r.el+' de '+r.days:'');
+  $('#wprev').disabled=wsel===0;$('#wnext').disabled=wsel===WEEKS.length-1;
+}
 
 function renderAll(){renderTop();renderDay();fillLog();renderCps();renderPipe()}
 const go=n=>{sel=Math.max(0,Math.min(25,n));renderAll()};
@@ -566,21 +681,26 @@ const go=n=>{sel=Math.max(0,Math.min(25,n));renderAll()};
 function hecho(){
   const L=S[modo(sel)],o=get(sel);o.checks=o.checks||{};
   const i=L.findIndex(x=>!o.checks[x[0]]);if(i<0)return;
-  o.checks[L[i][0]]=1;if(o.tmr){delete o.tmr;wake(false)}saveDay(sel);
+  credit(o,L[i]);o.checks[L[i][0]]=1;saveDay(sel);
   try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
   const c=$('#card');
-  const upd=()=>{renderDay();renderTop();renderCps()};
+  const upd=()=>{renderDay();renderTop();renderCps();fillLog()};
   if(reduce()){upd();return}
   c.classList.add('out');
   setTimeout(()=>{upd();c.classList.remove('out');c.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.remove('in')))},240);
 }
 $('#hecho').addEventListener('click',hecho);
+$('#wprev').addEventListener('click',()=>{if(wsel>0){wsel--;renderWeek()}});
+$('#wnext').addEventListener('click',()=>{if(wsel<WEEKS.length-1){wsel++;renderWeek()}});
+$('#wk').addEventListener('change',e=>{const v=e.target.value,o=get(sel);if(/^\d{2}:\d{2}$/.test(v))o.wake=v;else delete o.wake;saveDay(sel);renderDay()});
+$('#wknow').addEventListener('click',()=>{const t=new Date(),o=get(sel);o.wake=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');saveDay(sel);renderDay()});
+[1,2,3].forEach(j=>$('#nn'+j).addEventListener('input',()=>{const o=get(sel);o.nn=[1,2,3].map(k=>$('#nn'+k).value.slice(0,80));saveDay(sel)}));
 $('#card').addEventListener('click',e=>{
   if(!e.target.closest('#tgo'))return;
   const L=S[modo(sel)],o=get(sel),ck=o.checks||{},i=L.findIndex(x=>!ck[x[0]]);if(i<0)return;
   const x=L[i];
-  if(o.tmr&&o.tmr.id===x[0]){delete o.tmr;wake(false)}else{o.tmr={id:x[0],start:Date.now()};wake(true)}
-  saveDay(sel);renderDay();
+  if(o.tmr&&o.tmr.id===x[0])credit(o,x);else{o.tmr={id:x[0],start:Date.now()};wake(true)}
+  saveDay(sel);renderDay();fillLog();renderWeek();
 });
 $('#prev').addEventListener('click',()=>go(sel-1));
 $('#next').addEventListener('click',()=>go(sel+1));
@@ -646,7 +766,7 @@ $('#bimp').addEventListener('click',()=>{
   b.classList.remove('arm');b.textContent='Importar';
   cfg=fixCfg(src.cfg||{});
   const nd={};
-  if(src.dias&&typeof src.dias==='object')for(const k in src.dias){const v=src.dias[k];if(/^d\d\d$/.test(k)&&v&&typeof v==='object'){const ch={};for(const c in (v.checks||{}))if(/^[znefb]\d{1,2}$/.test(c)&&v.checks[c])ch[c]=1;const d={k,checks:ch};F.forEach(f=>{if(v[f]!=null&&Number.isFinite(+v[f]))d[f]=+v[f]});if(v.video)d.video=true;if(typeof v.modo==='string'&&/^[nefb]$/.test(v.modo))d.modo=v.modo;nd[k]=d}}
+  if(src.dias&&typeof src.dias==='object')for(const k in src.dias){const v=src.dias[k];if(/^d\d\d$/.test(k)&&v&&typeof v==='object'){const ch={};for(const c in (v.checks||{}))if(/^[znefb]\d{1,2}$/.test(c)&&v.checks[c])ch[c]=1;const d={k,checks:ch};F.forEach(f=>{if(v[f]!=null&&Number.isFinite(+v[f]))d[f]=+v[f]});if(v.video)d.video=true;if(typeof v.modo==='string'&&/^[nefb]$/.test(v.modo))d.modo=v.modo;if(typeof v.wake==='string'&&/^\d{2}:\d{2}$/.test(v.wake))d.wake=v.wake;if(Array.isArray(v.nn))d.nn=v.nn.slice(0,3).map(t=>String(t||'').slice(0,80));nd[k]=d}}
   dias=nd;
   if(Array.isArray(src.pros))pros=src.pros.filter(p=>p&&p.id&&p.n).map(p=>({id:String(p.id).slice(0,40),n:String(p.n).slice(0,80),e:Math.max(0,Math.min(3,Math.round(num(p.e,0)))),m:num(p.m,0),t:String(p.t||'').slice(0,160)}));
   saveLocal();$('#imp').value='';imsg('Listo: datos importados.');
