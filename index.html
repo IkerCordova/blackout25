@@ -113,8 +113,8 @@ html:has(#intro) #brand{opacity:0}
 .dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
 .nav2{display:flex;gap:8px;flex:none}
 .ib{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--s1);font-size:22px;line-height:1}
-.modos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
-.modos button{border:1px solid var(--line);background:none;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;font-size:15px}
+.modos{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 14px}
+.modos button{border:1px solid var(--line);background:none;border-radius:999px;padding:9px 12px;min-height:44px;font-weight:600;font-size:14px}
 .modos button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #card{background:var(--s1);border-radius:20px;padding:22px 20px 20px;overflow:hidden}
 #card .cin{transition:transform .25s ease,opacity .25s ease}
@@ -141,14 +141,35 @@ html:has(#intro) #brand{opacity:0}
 #lista .done b{color:var(--mut)}
 #lista .cur .bx{border-color:var(--red);box-shadow:0 0 0 5px rgba(255,59,47,.18)}
 #lista .cur b{color:var(--ink)}
+.tmr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:14px}
+#tm{font-family:var(--disp);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+#tm.fin{color:var(--red);font-size:26px}
+#tgo{flex:none;background:none;border:1px solid var(--ink);border-radius:10px;min-height:46px;padding:8px 18px;font-weight:700;font-size:16px}
+#tgo.on{border-color:var(--red);color:var(--red)}
+#rules{background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:14px;padding:14px 16px;margin:10px 0 6px}
+#rules .rt{font-family:var(--disp);font-size:24px;line-height:1.1;margin:0 0 8px}
+#rules ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
+#rules li{margin-bottom:5px}#rules b{color:var(--ink);font-weight:600}
 </style>
 <div class="wrap">
 <div class="dayhead"><div><h2 id="dsel">Paso a paso</h2><p class="mut" id="dfecha" style="margin:0"></p></div>
 <div class="nav2"><button class="ib" id="prev" aria-label="Día anterior">‹</button><button class="ib" id="next" aria-label="Día siguiente">›</button></div></div>
-<div class="modos" id="modos" role="group" aria-label="Modo del día"><button data-m="n">Normal</button><button data-m="e">Emergencia</button><button data-m="f">Fiesta</button></div>
+<div class="modos" id="modos" role="group" aria-label="Modo del día"><button data-m="n">Normal</button><button data-m="b">Bestia</button><button data-m="e">Emergencia</button><button data-m="f">Fiesta</button></div>
 <div id="card"><div class="cin" id="cin"></div><button id="hecho" type="button">Hecho</button></div>
 <div class="prog"><span id="pnum">0 de 0</span><div class="bar"><i id="pbar" style="width:0"></i></div></div>
 <p id="mnote"></p>
+<div id="rules" hidden>
+<p class="rt">Reglas Bestia</p>
+<ul>
+<li><b>Solo agua.</b> Tu meta del día está en Registro.</li>
+<li><b>Todo pesado y anotado.</b> Cero azúcar, cero refresco, cero postres.</li>
+<li><b>Agua helada después del cardio, no de las pesas.</b> El frío justo después de pesas frena el músculo que quieres ganar.</li>
+<li><b>Gym 1 suave, Gym 2 fuerte.</b> Dos sesiones fuertes al día en déficit te comen músculo.</li>
+<li><b>Dormiste menos de 7 h:</b> Gym 1 se vuelve caminata.</li>
+<li><b>Domingo:</b> una sola sesión de gym.</li>
+<li><b>Deep Work:</b> celular en otro cuarto y una sola tarea.</li>
+</ul>
+</div>
 <ul id="lista"></ul>
 </div>
 </section>
@@ -162,6 +183,10 @@ label input,.add input,.ta{display:block;width:100%;margin-top:6px;background:va
 .full{grid-column:1/-1}
 .tog{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;margin-top:6px;width:100%;text-align:left;font-size:16px}
 .tog.done{border-color:var(--red)}
+label select{display:block;width:100%;margin-top:6px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;min-height:48px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.mrow{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.mrow>span:first-child{color:var(--mut)}.mrow>span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mrow.over .bar i{background:var(--ink)}
 </style>
 <div class="wrap">
 <h2>Registro</h2>
@@ -174,6 +199,15 @@ label input,.add input,.ta{display:block;width:100%;margin-top:6px;background:va
 <div class="full"><span class="lbl">Video del día</span><button class="tog" id="f-video" type="button" aria-pressed="false"><span class="bx"></span><span>Publicado</span></button></div>
 </div>
 <p class="small" id="tcnote" style="margin-top:12px"></p>
+<p style="font-family:var(--disp);font-size:28px;line-height:1.1;margin:28px 0 4px">Macros de hoy</p>
+<p class="small" style="margin-bottom:12px">Suma lo que vas comiendo, pesado en báscula.</p>
+<div class="form">
+<label>Proteína (g)<input id="f-p" type="number" inputmode="numeric" min="0"></label>
+<label>Carbos (g)<input id="f-c" type="number" inputmode="numeric" min="0"></label>
+<label>Grasa (g)<input id="f-g" type="number" inputmode="numeric" min="0"></label>
+<label>Agua (litros)<input id="f-agua" type="number" inputmode="decimal" step="0.25" min="0"></label>
+</div>
+<div id="macsum" style="margin-top:16px"></div>
 </div>
 </section>
 
@@ -284,6 +318,11 @@ details>summary h2{margin:0}
 <label>Meta de videos<input id="c-metaVideos" type="number" inputmode="numeric"></label>
 <label>Seguidores al empezar<input id="c-segIni" type="number" inputmode="numeric"></label>
 <label>Meta de seguidores nuevos<input id="c-metaSeg" type="number" inputmode="numeric"></label>
+<label class="full">Modo por defecto<select id="c-modoDef"><option value="n">Normal</option><option value="b">Bestia</option></select></label>
+<label>Meta proteína (g)<input id="c-metaP" type="number" inputmode="numeric"></label>
+<label>Meta carbos (g)<input id="c-metaC" type="number" inputmode="numeric"></label>
+<label>Meta grasa (g)<input id="c-metaG" type="number" inputmode="numeric"></label>
+<label>Meta agua (litros)<input id="c-metaAgua" type="number" step="0.25" inputmode="decimal"></label>
 <div class="full"><button class="btn" type="submit">Guardar</button> <span id="cmsg" class="mut" style="margin-left:10px"></span></div>
 </form>
 <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--line)">
@@ -297,7 +336,9 @@ details>summary h2{margin:0}
 </div>
 </section>
 
-<footer class="band" style="padding-bottom:max(28px,calc(var(--sab) + 18px))"><div class="wrap small">BLACKOUT 25 · Iker Córdova</div></footer>
+<footer class="band" style="padding-bottom:max(28px,calc(var(--sab) + 18px))"><div class="wrap small">BLACKOUT 25 · v2 · Iker Córdova</div></footer>
+
+<button id="upd" type="button" hidden style="position:fixed;left:12px;right:12px;top:calc(var(--sat) + 10px);z-index:30;background:var(--red);color:#fff;border:0;border-radius:14px;min-height:52px;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(0,0,0,.6)">Nueva versión lista · Toca para actualizar</button>
 
 <div id="ins" hidden>
 <style>
@@ -321,8 +362,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const num=(v,d)=>(v===''||v==null||!Number.isFinite(+v))?d:+v;
 const money=n=>'$'+Math.round(n||0).toLocaleString('es-MX');
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DEF={inicio:'2026-12-12',pesoIni:90,metaPeso:85,metaVentas:10000,tc:17.5,metaVideos:25,segIni:0,metaSeg:1000};
-const fixCfg=o=>{const c={...DEF};for(const k in DEF){if(k==='inicio')c[k]=/^\d{4}-\d{2}-\d{2}$/.test(o&&o[k])?o[k]:DEF[k];else{const v=num(o&&o[k],DEF[k]);c[k]=(k==='segIni'?v>=0:v>0)?v:DEF[k]}}return c};
+const DEF={inicio:'2026-12-12',pesoIni:90,metaPeso:85,metaVentas:10000,tc:17.5,metaVideos:25,segIni:0,metaSeg:1000,modoDef:'n',metaP:195,metaC:205,metaG:75,metaAgua:3.5};
+const fixCfg=o=>{const c={...DEF};for(const k in DEF){if(k==='inicio')c[k]=/^\d{4}-\d{2}-\d{2}$/.test(o&&o[k])?o[k]:DEF[k];else if(k==='modoDef')c[k]=(o&&o[k]==='b')?'b':'n';else{const v=num(o&&o[k],DEF[k]);c[k]=(k==='segIni'?v>=0:v>0)?v:DEF[k]}}return c};
 
 const S={
 z:[['z1','','Pésate y guarda tu peso inicial','En Ajustes, al final.'],
@@ -351,6 +392,26 @@ n:[['n1','05:50','Despierta sin snooze','Báscula en ayunas y foto de progreso.'
 ['n16','20:45','Registra tus números','Y deja todo listo para mañana.'],
 ['n17','21:15','Pantallas fuera','Lectura en cama.'],
 ['n18','22:00','Dormir','']],
+b:[['b1','05:30','Despierta sin snooze','Báscula en ayunas, foto y ½ L de agua.'],
+['b2','05:45','Gym 1: cardio en ayunas + abs','Intensidad baja-media. Tu rutina.',45],
+['b3','06:40','Baño de agua helada','3 a 5 min. Sal si te mareas. Después: skincare y dientes.',5],
+['b4','07:10','Planea el día','3 no negociables. Celular a otro cuarto.'],
+['b5','07:30','Deep Work 1','Una sola tarea. Cero celular, cero redes.',90],
+['b6','09:00','Ventas: 15 contactos','Calientes primero.',45],
+['b7','10:00','Calle: visita 5 negocios','Lo único fuera del cuarto, además del gym.'],
+['b8','12:00','Comida 1','Pesada en báscula y anotada.'],
+['b9','12:45','Deep Work 2','Lo que más mueve tus ventas hoy.',90],
+['b10','14:15','Contenido: graba y publica','',45],
+['b11','15:00','Seguimientos y cierres','10 mensajes. Pide la decisión.',45],
+['b12','16:00','Comida 2','Pesada y anotada.'],
+['b13','16:30','Deep Work 3','Termina lo que empezaste.',75],
+['b14','17:45','Pre-entreno',''],
+['b15','18:00','Gym 2: pesas','Tu rutina del día. Aquí va toda la intensidad.',75],
+['b16','19:30','Cena post-gym','Pesada y anotada.'],
+['b17','20:00','Lectura: 1 capítulo','En papel, sin celular.'],
+['b18','20:30','Registra números y macros','Cierra tus 10,000 pasos y deja todo listo.'],
+['b19','21:00','Pantallas fuera',''],
+['b20','21:30','Dormir','8 horas. Sin esto, lo demás no funciona.']],
 e:[['e1','','Báscula + foto','2 minutos.'],
 ['e2','','8,000 pasos o 15 min de caminata',''],
 ['e3','','Come según tu plan','Cero bebidas azucaradas.'],
@@ -365,7 +426,7 @@ f:[['f1','Mañana','Rutina de mañana completa','Báscula, caminata y baño frí
 ['f5','Cena','Cero refresco y cero alcohol',''],
 ['f6','Noche','Publica algo de la fecha',''],
 ['f7','Después','Al día siguiente, Modo Normal','Sin compensar con ayunos extremos.']]};
-const NOTE={z:'Hoy preparas todo. Mañana arranca el Día 1.',n:'Si algo se rompe, cambia a Emergencia: nunca a cero.',e:'Solo mínimos. Un día así no rompe el reto; dos seguidos sí.',f:'Fecha especial: la disfrutas sin tirar el trabajo de la semana.'};
+const NOTE={z:'Hoy preparas todo. Mañana arranca el Día 1.',n:'Si algo se rompe, cambia a Emergencia: nunca a cero.',b:'Dos gym, tres Deep Work, solo agua y todo pesado. Si un día no da, baja a Normal: nunca a cero.',e:'Solo mínimos. Un día así no rompe el reto; dos seguidos sí.',f:'Fecha especial: la disfrutas sin tirar el trabajo de la semana.'};
 const EST=['Por contactar','En plática','Propuesta','Cerrado'];
 const FIESTA=['12-24','12-25','12-31','01-01'];
 
@@ -385,11 +446,28 @@ const fstr=(d,o)=>d.toLocaleDateString('es-MX',o||{weekday:'short',day:'numeric'
 const key=n=>'d'+String(n).padStart(2,'0');
 const D=n=>dias[key(n)]||{};
 const get=n=>{const k=key(n);return dias[k]||(dias[k]={k})};
-const modo=n=>{if(n<1)return 'z';const m=D(n).modo;if(S[m]&&m!=='z')return m;const d=fecha(n);const s=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return FIESTA.includes(s)?'f':'n'};
+const modo=n=>{if(n<1)return 'z';const m=D(n).modo;if(S[m]&&m!=='z')return m;const d=fecha(n);const s=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return FIESTA.includes(s)?'f':(cfg.modoDef==='b'?'b':'n')};
 const score=i=>{const L=S[modo(i)],c=D(i).checks||{};return L.filter(x=>c[x[0]]).length/L.length};
 
 const saveDay=()=>saveLocal();
 const savePro=()=>saveLocal();
+
+/* Temporizador de Deep Work / gym */
+const fmt=s=>{s=Math.max(0,Math.round(s));const m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r};
+let wl=null;
+async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){}}
+function cur(){const L=S[modo(sel)],o=D(sel),ck=o.checks||{},i=L.findIndex(x=>!ck[x[0]]);return i<0?null:L[i]}
+function tick(){
+  const el=document.getElementById('tm');if(!el)return;
+  const x=cur();if(!x||!x[4])return;
+  const o=D(sel),t=o.tmr&&o.tmr.id===x[0]?o.tmr:null;
+  if(!t){el.textContent=fmt(x[4]*60);el.classList.remove('fin');return}
+  const left=x[4]*60-(Date.now()-num(t.start,Date.now()))/1000;
+  el.textContent=left>0?fmt(left):'Tiempo cumplido';
+  el.classList.toggle('fin',left<=0);
+  if(left<=0&&!t.buzz){t.buzz=1;saveLocal();try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}wake(false)}
+}
+setInterval(tick,1000);
 
 function totals(upto){
   let usd=0,vid=0,peso=null,seg=null;
@@ -427,23 +505,36 @@ function renderDay(){
     $('#hecho').hidden=true;
   }else{
     const x=L[i];
-    $('#cin').innerHTML=`<p class="k">Paso ${i+1} de ${L.length}${x[1]?' · '+x[1]:''}</p><p class="ct">${x[2]}</p>${x[3]?`<p class="cd">${x[3]}</p>`:''}`;
+    const t=D(n).tmr,run=!!(t&&t.id===x[0]);
+    $('#cin').innerHTML=`<p class="k">Paso ${i+1} de ${L.length}${x[1]?' · '+x[1]:''}</p><p class="ct">${x[2]}</p>${x[3]?`<p class="cd">${x[3]}</p>`:''}${x[4]?`<div class="tmr"><span id="tm">${fmt(x[4]*60)}</span><button id="tgo" type="button" class="${run?'on':''}">${run?'Parar':'Empezar'}</button></div>`:''}`;
     $('#hecho').hidden=false;
+    tick();
   }
+  $('#rules').hidden=m!=='b';
   $('#pnum').textContent=dn+' de '+L.length;
   $('#pbar').style.width=(dn/L.length*100)+'%';
   const nh=L.every(x=>!x[1]);
   $('#lista').classList.toggle('nh',nh);
-  $('#lista').innerHTML=L.map((x,j)=>`<li class="${ck[x[0]]?'done':''}${j===i?' cur':''}"><button class="row" data-c="${x[0]}" aria-pressed="${!!ck[x[0]]}"><span class="bx"></span>${nh?'':`<span class="h">${x[1]}</span>`}<span><b>${x[2]}</b>${x[3]?`<small>${x[3]}</small>`:''}</span></button></li>`).join('');
+  $('#lista').innerHTML=L.map((x,j)=>`<li class="${ck[x[0]]?'done':''}${j===i?' cur':''}"><button class="row" data-c="${x[0]}" aria-pressed="${!!ck[x[0]]}"><span class="bx"></span>${nh?'':`<span class="h">${x[1]}</span>`}<span><b>${x[2]}</b>${x[3]||x[4]?`<small>${[x[3],x[4]?x[4]+' min':''].filter(Boolean).join(' · ')}</small>`:''}</span></button></li>`).join('');
 }
 
-const F=['peso','seg','venta','usd'];
+const F=['peso','seg','venta','usd','p','c','g','agua'];
+function renderMac(){
+  const d=D(sel),p=num(d.p,0),c=num(d.c,0),g=num(d.g,0),a=num(d.agua,0);
+  const kc=Math.round(p*4+c*4+g*9),mk=Math.round(cfg.metaP*4+cfg.metaC*4+cfg.metaG*9);
+  const nf=v=>(Math.round(v*100)/100).toLocaleString('es-MX');
+  const row=(l,v,m,u)=>`<div class="mrow${v>m*1.03?' over':''}"><span>${l}</span><div class="bar"><i style="width:${Math.min(100,m?v/m*100:0).toFixed(1)}%"></i></div><span>${nf(v)} / ${nf(m)}${u}</span></div>`;
+  let msg='Anota lo que comes conforme avanza el día.';
+  if(p||c||g){const fp=Math.round(cfg.metaP-p);msg=kc>mk+50?'Te pasaste '+(kc-mk).toLocaleString('es-MX')+' kcal. Mañana normal, sin compensar con ayuno.':fp>0?'Te faltan '+fp+' g de proteína y '+(mk-kc>0?(mk-kc).toLocaleString('es-MX'):0)+' kcal.':'Proteína cumplida.'}
+  $('#macsum').innerHTML=row('Kcal',kc,mk,'')+row('Proteína',p,cfg.metaP,' g')+row('Carbos',c,cfg.metaC,' g')+row('Grasa',g,cfg.metaG,' g')+row('Agua',a,cfg.metaAgua,' L')+`<p class="small" style="margin:10px 0 0">${msg}</p>`;
+}
 function fillLog(){
   const d=D(sel);
   $('#lday').textContent=(sel===0?'Día 0':'Día '+sel)+' · '+fstr(fecha(sel),{weekday:'long',day:'numeric',month:'long'})+'. Se guarda solo.';
   F.forEach(f=>{const el=$('#f-'+f);if(document.activeElement!==el)el.value=d[f]??''});
   const v=$('#f-video');v.setAttribute('aria-pressed',String(!!d.video));v.classList.toggle('done',!!d.video);
   $('#tcnote').textContent='Los pesos se convierten a dólares a '+cfg.tc+' por dólar; cámbialo en Ajustes.';
+  renderMac();
 }
 
 function renderCps(){
@@ -466,7 +557,7 @@ function renderPipe(){
   $('#pipe').innerHTML=L.map(p=>{const e=Math.max(0,Math.min(3,num(p.e,0)));return `<li><div class="n"><b>${esc(p.n)}</b><span>${num(p.m,0)?esc(money(p.m))+' MXN · ':''}${esc(p.t)}</span></div><button class="est e${e}" data-id="${esc(p.id)}" aria-label="Estado: ${EST[e]}. Toca para avanzar">${EST[e]}</button><button class="del" data-x="${esc(p.id)}" aria-label="Borrar ${esc(p.n)}">×</button></li>`}).join('')||'<li class="mut">Sin prospectos. Agrega el primero abajo, o importa tu respaldo en Ajustes.</li>';
 }
 
-const CK=['inicio','pesoIni','metaPeso','metaVentas','tc','metaVideos','segIni','metaSeg'];
+const CK=['inicio','pesoIni','metaPeso','metaVentas','tc','metaVideos','segIni','metaSeg','modoDef','metaP','metaC','metaG','metaAgua'];
 function fillCfg(){CK.forEach(k=>{const el=$('#c-'+k);if(document.activeElement!==el)el.value=cfg[k]})}
 
 function renderAll(){renderTop();renderDay();fillLog();renderCps();renderPipe()}
@@ -475,7 +566,7 @@ const go=n=>{sel=Math.max(0,Math.min(25,n));renderAll()};
 function hecho(){
   const L=S[modo(sel)],o=get(sel);o.checks=o.checks||{};
   const i=L.findIndex(x=>!o.checks[x[0]]);if(i<0)return;
-  o.checks[L[i][0]]=1;saveDay(sel);
+  o.checks[L[i][0]]=1;if(o.tmr){delete o.tmr;wake(false)}saveDay(sel);
   try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
   const c=$('#card');
   const upd=()=>{renderDay();renderTop();renderCps()};
@@ -484,6 +575,13 @@ function hecho(){
   setTimeout(()=>{upd();c.classList.remove('out');c.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.remove('in')))},240);
 }
 $('#hecho').addEventListener('click',hecho);
+$('#card').addEventListener('click',e=>{
+  if(!e.target.closest('#tgo'))return;
+  const L=S[modo(sel)],o=get(sel),ck=o.checks||{},i=L.findIndex(x=>!ck[x[0]]);if(i<0)return;
+  const x=L[i];
+  if(o.tmr&&o.tmr.id===x[0]){delete o.tmr;wake(false)}else{o.tmr={id:x[0],start:Date.now()};wake(true)}
+  saveDay(sel);renderDay();
+});
 $('#prev').addEventListener('click',()=>go(sel-1));
 $('#next').addEventListener('click',()=>go(sel+1));
 $('#strip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(+b.dataset.d);$('#hoy').scrollIntoView({behavior:reduce()?'auto':'smooth'})});
@@ -498,7 +596,7 @@ $('#lista').addEventListener('click',e=>{
 F.forEach(f=>$('#f-'+f).addEventListener('input',e=>{
   const o=get(sel),v=e.target.value;
   if(v==='')delete o[f];else o[f]=+v;
-  saveDay(sel);renderTop();renderCps();
+  saveDay(sel);renderTop();renderCps();renderMac();
 }));
 $('#f-video').addEventListener('click',()=>{const o=get(sel);o.video=!o.video;saveDay(sel);fillLog();renderTop();renderCps()});
 $('#pipe').addEventListener('click',e=>{
@@ -519,7 +617,14 @@ $('#padd').addEventListener('submit',e=>{
 $('#cfgf').addEventListener('submit',e=>{
   e.preventDefault();
   const o={};CK.forEach(k=>o[k]=$('#c-'+k).value);
-  cfg=fixCfg(o);saveLocal();
+  const old=cfg.modoDef;
+  cfg=fixCfg(o);
+  if(cfg.modoDef!==old){
+    /* Los días ya vividos se quedan en el modo en que los hiciste */
+    const lim=Math.min(25,nHoy());
+    for(let i=1;i<=lim;i++){const d=dias[key(i)];if(!d||d.modo)continue;if(i<lim||Object.keys(d.checks||{}).length){const f=fecha(i),s=String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0');if(!FIESTA.includes(s))d.modo=old}}
+  }
+  saveLocal();
   $('#cmsg').textContent='Guardado.';setTimeout(()=>{$('#cmsg').textContent=''},3000);
   sel=Math.max(0,Math.min(25,nHoy()));fillCfg();renderAll();
 });
@@ -541,7 +646,7 @@ $('#bimp').addEventListener('click',()=>{
   b.classList.remove('arm');b.textContent='Importar';
   cfg=fixCfg(src.cfg||{});
   const nd={};
-  if(src.dias&&typeof src.dias==='object')for(const k in src.dias){const v=src.dias[k];if(/^d\d\d$/.test(k)&&v&&typeof v==='object'){const ch={};for(const c in (v.checks||{}))if(/^[znef]\d{1,2}$/.test(c)&&v.checks[c])ch[c]=1;const d={k,checks:ch};F.forEach(f=>{if(v[f]!=null&&Number.isFinite(+v[f]))d[f]=+v[f]});if(v.video)d.video=true;if(typeof v.modo==='string'&&/^[nef]$/.test(v.modo))d.modo=v.modo;nd[k]=d}}
+  if(src.dias&&typeof src.dias==='object')for(const k in src.dias){const v=src.dias[k];if(/^d\d\d$/.test(k)&&v&&typeof v==='object'){const ch={};for(const c in (v.checks||{}))if(/^[znefb]\d{1,2}$/.test(c)&&v.checks[c])ch[c]=1;const d={k,checks:ch};F.forEach(f=>{if(v[f]!=null&&Number.isFinite(+v[f]))d[f]=+v[f]});if(v.video)d.video=true;if(typeof v.modo==='string'&&/^[nefb]$/.test(v.modo))d.modo=v.modo;nd[k]=d}}
   dias=nd;
   if(Array.isArray(src.pros))pros=src.pros.filter(p=>p&&p.id&&p.n).map(p=>({id:String(p.id).slice(0,40),n:String(p.n).slice(0,80),e:Math.max(0,Math.min(3,Math.round(num(p.e,0)))),m:num(p.m,0),t:String(p.t||'').slice(0,160)}));
   saveLocal();$('#imp').value='';imsg('Listo: datos importados.');
@@ -551,7 +656,7 @@ $('#bimp').addEventListener('click',()=>{
 sel=Math.max(0,Math.min(25,nHoy()));
 fillCfg();renderAll();
 setInterval(()=>{if(!$('#lista').contains(document.activeElement))renderTop()},60000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!$('#lista').contains(document.activeElement)){renderTop();renderCps()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!$('#lista').contains(document.activeElement)){renderTop();renderCps()}tick();const x=cur(),t=D(sel).tmr;if(x&&t&&t.id===x[0]&&!t.buzz)wake(true)}});
 
 /* Instalar */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -563,7 +668,12 @@ if(ios)setTimeout(showIns,3200);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('#instxt').textContent='Ícono en tu pantalla, sin barras.';$('#insgo').hidden=false;setTimeout(showIns,800)});
 $('#insgo').addEventListener('click',async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;$('#ins').hidden=true});
 $('#insx').addEventListener('click',()=>{$('#ins').hidden=true;try{localStorage.setItem('b25ins','1')}catch(e){}});
-if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#upd').hidden=false});
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}));
+}
+$('#upd').addEventListener('click',()=>location.reload());
 
 /* Intro */
 const intro=$('#intro');
